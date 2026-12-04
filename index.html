@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kinky Countdown</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+
+<!-- =====================================================================
+     ✏️  EDIT ME — everything you'll want to change lives in this block.
+     Title, subtitle, dates and both task lists. Keep each task in "quotes"
+     with a comma after it. Exactly 24 tasks per list (Day 1 is the first).
+     ===================================================================== -->
+<script>
+const CONFIG = {
+  title: "Kinky Countdown",                       // site title (also on the GIFs + share text)
+  subtitle: "Twenty-four naughty nights before Christmas",
+  year: 2026,
+  lockByDate: true,           // true = each door opens on its day (UK time). false = all doors open.
+                              // Tip: add ?peek to the URL to preview every door while testing.
+  timeZone: "Europe/London",
+
+  modes: {
+    bdsm: {
+      label: "Naughty",
+      slug: "naughty",
+      tasks: [
+        /* 1 */  "Get restrained by something festive (ribbon, tinsel, a scarf) and share your first festive BDSM skin of the month.",
+        /* 2 */  "Collar up for an hour. A real collar, or a Christmas ribbon tied loosely as one. Proof: a close-up skin of your collared neck.",
+        /* 3 */  "Present yourself: hold a subby presenting pose for a whole festive song. Proof: a skin of you in position.",
+        /* 4 */  "Ribbon bondage: tie your wrists or your ankles with Christmas ribbon. Proof: a photo of the knots holding you.",
+        /* 5 */  "The Twelve Strikes of Krampus: twelve hard strikes with a festive item (or a bundle of twigs), from you or a partner, counted out loud. Proof: a skin of the rosy result.",
+        /* 6 */  "Boot service: kneel and polish your boots, heels or shoes until they shine. Proof: a skin of you at their feet, or of your polished boots being worn.",
+        /* 7 */  "Ice play: hold perfectly still while an ice cube melts on your skin for one minute. If you flinch, start again. Proof: a photo of the meltwater trail.",
+        /* 8 */  "Write lines: \"I will be good for Santa\" 25 times, by hand. Proof: a photo of the finished page.",
+        /* 9 */  "Obedience test. Post \"rule me\" in the challenge thread. The first reply sets your rule for the day and decides what proof you owe.",
+        /* 10 */ "Naughty list punishment. Confess your worst offence of the year and let the server vote on your punishment. Proof: a skin taken after it's done.",
+        /* 11 */ "Blindfolded unwrapping: blindfold yourself and explore with your hands for five minutes. No peeking. Proof: a blindfolded selfie.",
+        /* 12 */ "The Twelve Edges of Christmas: draw a tree with twelve baubles and colour one in after each edge. Proof: a photo of your finished tree.",
+        /* 13 */ "Kneel by candlelight (or fairy lights only), hands behind your back, for one festive song. Proof: a skin of you in position.",
+        /* 14 */ "You're the tree tonight. Hang clothes pegs on yourself like baubles (ten minutes maximum). Proof: a skin of your decorations.",
+        /* 15 */ "Hold a wooden spoon in your teeth while you tease yourself for five minutes. If it drops, start again. Proof: a skin with the spoon.",
+        /* 16 */ "Balance a biscuit on your back or bum while holding a position for three minutes. If it falls, start again. Proof: a skin with the biscuit in place.",
+        /* 17 */ "Dress code: leather, lace, rope or chains with a festive touch, dressed as if for your Dom (or sub). Proof: a full-length skin.",
+        /* 18 */ "Rope web: tie a rope or ribbon harness across your chest or thighs, as simple or fancy as you can manage. Proof: a skin of the ties.",
+        /* 19 */ "Santa's list: flip a coin. Heads, you're on the nice list: no touching yourself erotically for 12 waking hours. Tails, you're on the naughty list: roll a d20 and edge or cum that many times.",
+        /* 20 */ "Strike a pose showing us Christmas (or your December celebration) from your culture, with a BDSM twist. Tell us the story behind it.",
+        /* 21 */ "Longest night: hold your longest edge yet. Time it, and post the time. (Your rules come first.)",
+        /* 22 */ "Escape the Yule Cat: show off a piece of gear, lingerie or an outfit the server has never seen you in. Proof: a skin of its debut.",
+        /* 23 */ "Beg. Record a voice note asking for your Christmas Eve reward, as desperately as you can. Ask for whatever your rules allow: permission to cum, an extra edge, or a treat of your choosing. The server votes tomorrow on whether you've earned it.",
+        /* 24 */ "You're the Tió. Take strikes until you've \"given\" your present, then share the grand-unwrapping skin and accept the server's verdict from yesterday."
+      ]
+    },
+    kinky: {
+      label: "Nice",
+      slug: "nice",
+      tasks: [
+        /* 1 */  "Open the season properly with a festive skin. Something red, green or sparkly has to be in shot.",
+        /* 2 */  "Confession time. Write the naughtiest thing you did this year inside a Christmas card. Proof: a photo of the open card.",
+        /* 3 */  "Undercover elf: wear something festive under your clothes all day (tinsel, a bow, Christmas underwear). Proof: a reveal skin before bed.",
+        /* 4 */  "Mistletoe Day: hold mistletoe (real, fake or drawn on paper) over the spot you most want kissed. Proof: a skin of where you're holding it.",
+        /* 5 */  "Join the Krampuslauf: horns, fur, chains or anything devilish. Proof: your most devilish skin.",
+        /* 6 */  "Good or naughty? If you've been good, fill a boot with sweets and pose with it. If you've been naughty, show off your \"rod\". Proof: a skin with either.",
+        /* 7 */  "Christmas dessert: put a swirl of whipped cream, chocolate sauce or another tasty treat somewhere cheeky. Proof: a skin taken before anyone gets a spoon.",
+        /* 8 */  "Put a bow somewhere cheeky. Proof: a skin with the bow in place. Bonus points for creative placement.",
+        /* 9 */  "Cosy drink season: make yourself a tasty warm drink. Proof: a new skin that incorporates your drink.",
+        /* 10 */ "Elf on the Shelf, adult edition: pose somewhere unexpected in your home. Proof: a cheeky skin from your hiding spot.",
+        /* 11 */ "Christmas card cover star: strike your cheesiest Christmas card pose, the cheekier the better. Proof: a skin worthy of the front of a card (or make the card).",
+        /* 12 */ "Advent treat: put today's advent calendar chocolate (or any festive sweet) somewhere (safely) naughty before you eat it. Proof: a skin with the treat in place.",
+        /* 13 */ "Light in the dark: a skin lit only by candlelight or fairy lights (battery candles are safest).",
+        /* 14 */ "Best Christmas tree impression: decorate yourself, for everyone's amusement. Proof: a skin of you as the tree.",
+        /* 15 */ "Lick a spoonful of something tasty as suggestively as you can. Proof: a photo of the moment.",
+        /* 16 */ "Share your favourite festive recipe in the server, plus a cheeky skin with your bake (homemade or shop-bought).",
+        /* 17 */ "Date-night look: your best date-night outfit, then a peek at what's underneath. Proof: two skins.",
+        /* 18 */ "Caught in a web: fishnets, lace or anything web-like. Proof: a skin.",
+        /* 19 */ "Steamy: a skin in a steamed-up bathroom mirror. Bonus points for a message written in the steam.",
+        /* 20 */ "Strike a pose showing us Christmas (or your December celebration) from your culture. Tell us the story behind it.",
+        /* 21 */ "Red as a pomegranate: a skin with pomegranate or any red fruit.",
+        /* 22 */ "Something new to wear: show off a new (or never-before-seen) outfit or underwear, so the Yule Cat doesn't get you. Proof: a skin in it.",
+        /* 23 */ "Carve a radish (or any vegetable) into something cheeky. Proof: a photo of your masterpiece.",
+        /* 24 */ "Early presents: post at least ten sexy things today. Let's give everyone an early Christmas present."
+      ]
+    }
+  },
+
+  // Traditions: shown on both calendars for that day. "tag" is the short label on the door.
+  themes: {
+    5:  { title: "Krampusnacht", place: "Austria and southern Germany", tag: "Austria",
+          story: "In Austria, Bavaria and other parts of the Alps, 5 December is Krampusnacht, the night before St Nicholas Day. While St Nicholas rewards good children, his companion Krampus deals with the naughty ones. Krampus is a horned, shaggy, goat-like demon who rattles chains and bells and carries a bundle of birch branches (a Rute) for swatting. Today, Krampus clubs hold Krampuslauf runs and parades, where people in hand-carved wooden masks and fur costumes roam the streets, scaring and playfully swatting onlookers." },
+    6:  { title: "St Nicholas Day", place: "Germany and beyond", tag: "Germany",
+          story: "On the evening of 5 December, German children clean and polish their boots and leave them outside the front door. Overnight, St Nicholas (Sankt Nikolaus) fills them with sweets, nuts, oranges and small gifts. He's based on Nicholas of Myra, a 4th-century bishop in what's now Turkey who was famous for secret gift-giving, and he's one of the figures behind Santa Claus. Traditionally, naughty children might instead find a stick in their boot, or get a visit from his grim companion Knecht Ruprecht, who carries a rod. These days Ruprecht is more of a playful bogeyman than a real threat." },
+    13: { title: "St Lucia's Day", place: "Sweden", tag: "Sweden",
+          story: "On 13 December, Sweden celebrates Luciadagen, a festival of light in the darkest time of year. Under the old Julian calendar, the night of 12 to 13 December was the longest of the year, and folklore said dark spirits were out in force. Today, a procession of singers in long white gowns is led by Lucia, who wears a red sash and a crown of candles (usually battery-powered now). They bring saffron buns (lussekatter) and gingerbread, and schools, churches and workplaces across the country hold their own processions. The day is named after St Lucy, an early Christian martyr." },
+    14: { title: "The first Christmas tree", place: "Estonia and Latvia", tag: "Baltics",
+          story: "The decorated Christmas tree is usually credited to Germany, but two Baltic capitals have a long-running, friendly rivalry over who had the first one. Tallinn in Estonia says the Brotherhood of Blackheads, a guild of unmarried merchants, put up a tree in 1441. Riga in Latvia points to 1510, when the same brotherhood decorated a tree with artificial roses, danced around it in the market square, then set it alight. Historians still argue over both claims. Early trees were hung with apples, nuts, straw and paper flowers. Glass baubles came much later: legend says a poor glassblower in Lauscha, Germany, who couldn't afford apples and nuts, made glass ones instead in 1847." },
+    15: { title: "Spoon-Licker arrives", place: "Iceland", tag: "Iceland",
+          story: "Iceland doesn't have one Santa. It has 13 Yule Lads (jólasveinar), mischievous troll brothers and sons of the ogress Grýla, who come down from the mountains one at a time over the 13 nights before Christmas. Children leave a shoe on the windowsill and wake to a small gift if they've been good, or a raw or rotten potato if they haven't. Each Lad is named after his favourite mischief. The fourth, Þvörusleikir (Spoon-Licker), arrives on 15 December. He's very thin, and he sneaks into kitchens to lick the long wooden spoons used for stirring pots." },
+    16: { title: "Plätzchen baking", place: "Germany", tag: "Germany",
+          story: "In Germany, Austria and German-speaking Switzerland, Advent is baking season. Families bake Plätzchen, small Christmas biscuits, in big batches and many varieties. Favourites include Zimtsterne (cinnamon stars), crescent-shaped Vanillekipferl and spiced Spekulatius. Baking together is part of the build-up to Christmas: the biscuits are kept in tins, given as gifts, and set out on a plate (the Plätzchenteller) for visitors throughout Advent." },
+    17: { title: "Christmas date night", place: "Japan", tag: "Japan",
+          story: "Christmas isn't a public holiday in Japan, and only around 1% of people are Christian, so it's mainly celebrated as a festive, secular occasion. Christmas Eve in particular has become a romantic night for couples, much like Valentine's Day: people book dinners well in advance, swap gifts and stroll through the winter light displays. For many families the festive meal is KFC, thanks to the hugely successful \"Kentucky for Christmas\" campaign that began in 1974. The traditional Christmas cake is a strawberry shortcake." },
+    18: { title: "The Christmas spider", place: "Ukraine", tag: "Ukraine",
+          story: "A folk tale told in Ukraine and other parts of Eastern Europe is about a poor widow who couldn't afford to decorate her children's Christmas tree. On Christmas morning they found that a spider had spun webs across its branches overnight, and when the sunlight touched them, the webs turned to silver and gold. Ukrainians still hang spider and web ornaments (pavuchky) on their trees, and finding a spider's web at Christmas is said to bring good luck. Some say the tale is also where tinsel comes from." },
+    19: { title: "Christmas sauna", place: "Finland", tag: "Finland",
+          story: "In Finland, the Declaration of Christmas Peace is read out at noon on Christmas Eve from a balcony in the city of Turku, as it has been almost every year since the 1300s. Many Finns watch it on TV or listen on the radio, and for them it marks the official start of Christmas. Later that day, families take a Christmas sauna (joulusauna) together before the Christmas meal. Folklore says every sauna has its own sauna elf (saunatonttu), who must be treated with respect and is often left a treat afterwards. The brave cool off between steams by rolling in the snow." },
+    20: { title: "Christmas from your culture", place: "Wherever you are", tag: "Your culture",
+          story: "Our server stretches right around the world, and December looks different everywhere. Show us yours: a tradition from your country, a quirky family custom, or a celebration that isn't Christmas at all." },
+    21: { title: "Yalda Night", place: "Iran and Afghanistan", tag: "Iran",
+          story: "Shab-e Yalda (also called Shab-e Chelleh) falls on the winter solstice, the longest night of the year. It's celebrated in Iran and Afghanistan and by Persian communities around the world, and UNESCO added it to its list of intangible cultural heritage in 2022. Families gather at the homes of their elders and stay up late into the night to see out the darkness. They share pomegranates and watermelon, whose red colour symbolises warmth and life, along with nuts and dried fruit. They also read the poetry of Hafez, opening his book at random to have their fortunes told (fal-e Hafez)." },
+    22: { title: "The Christmas Cat", place: "Iceland", tag: "Iceland",
+          story: "Jólakötturinn, the Yule Cat, is a huge, vicious cat from Icelandic folklore. It's said to prowl the snowy countryside at Christmas and eat anyone who hasn't received a new item of clothing by Christmas Eve. One popular explanation is that farmers used the tale to make sure workers finished processing the autumn wool in time, and rewarded those who did with new clothes. The cat became a national favourite through a 1932 poem by Jóhannes úr Kötlum, and getting something new to wear for Christmas is still a tradition in Iceland." },
+    23: { title: "Night of the Radishes", place: "Mexico", tag: "Mexico",
+          story: "Every 23 December, the city of Oaxaca in southern Mexico holds the Noche de Rábanos. Carvers turn oversized, specially grown radishes into elaborate scenes: nativities, dancers, animals, and moments from Oaxacan life and legend. The tradition grew out of the colonial-era Christmas Eve market, where farmers carved their radishes to catch shoppers' eyes. In 1897 the city's mayor made it an official competition in the main square, and it still draws big crowds every year." },
+    24: { title: "Caga Tió", place: "Catalonia", tag: "Christmas Eve",
+          story: "In Catalonia, families bring home the Tió de Nadal, a small log with a painted smiling face, little legs and a red barretina hat. From 8 December, children \"feed\" it every night and cover it with a blanket to keep it warm. On Christmas Eve or Christmas Day (it varies by family), they beat the log with sticks while singing a song ordering it to poop (caga tió roughly means \"poop, log!\"). Then they lift the blanket to find sweets like turrón and small gifts." }
+  }
+};
+</script>
+<!-- ===================== end of editable block ===================== -->
+
+<style>
+:root{
+  --gold:#e9c46a; --gold2:#fff1c1; --gold3:#a8782a;
+  --bg1:#2a0610; --bg2:#4d0b1e; --door1:#a3162f; --door2:#d02a4e; --accent:#ff7aa8; --ink:#fdf2e3;
+  --stitch:transparent;
+}
+body[data-mode="bdsm"]{
+  --gold:#d8d2c8; --gold2:#ffffff; --gold3:#8a8178;
+  --bg1:#09080a; --bg2:#1f0e14; --door1:#1a1719; --door2:#2c2629; --accent:#d4183a; --ink:#f2ece6;
+  --stitch:#c2183a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:"Playfair Display",Georgia,serif; color:var(--ink);
+  background:radial-gradient(1200px 700px at 50% -10%, var(--bg2), var(--bg1) 70%) fixed, var(--bg1);
+  overflow-x:hidden; transition:background .6s;
+}
+body::before{ /* subtle damask-ish dot pattern */
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.08;
+  background-image:radial-gradient(var(--gold) 1px, transparent 1.4px); background-size:22px 22px;
+}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.wrap{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:0 16px 40px}
+
+/* fairy lights */
+#lights{position:relative;height:56px;width:100%;margin-bottom:4px}
+#lights svg{position:absolute;inset:0;width:100%;height:100%}
+.bulb{position:absolute;width:11px;height:17px;border-radius:50% 50% 45% 45%;transform:translate(-50%,0);
+  animation:twinkle 2.4s infinite ease-in-out}
+.bulb::before{content:"";position:absolute;top:-5px;left:2px;width:7px;height:6px;background:#333;border-radius:2px}
+@keyframes twinkle{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.45;filter:brightness(.7)}}
+
+header{text-align:center;padding:4px 0 10px}
+h1{
+  font-family:"Pinyon Script",cursive; font-weight:400; margin:0; line-height:1.05;
+  font-size:clamp(46px,10vw,96px);
+  background:linear-gradient(180deg,var(--gold2),var(--gold) 45%,var(--gold3));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 3px 10px rgba(0,0,0,.55));
+}
+.sub{font-style:italic;opacity:.85;margin:4px 0 0;font-size:clamp(15px,2.6vw,19px)}
+
+.modes{display:flex;justify-content:center;gap:10px;margin:18px 0 8px;flex-wrap:wrap}
+.modes button{
+  font-family:"Cinzel",serif;font-weight:800;letter-spacing:.08em;font-size:14px;
+  padding:11px 18px;border-radius:999px;cursor:pointer;color:var(--ink);
+  background:rgba(255,255,255,.04);border:1.5px solid color-mix(in srgb,var(--gold) 55%,transparent);
+  transition:.25s;
+}
+.modes button.on{background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,var(--gold3));color:#2a0610;border-color:transparent;
+  box-shadow:0 0 18px color-mix(in srgb,var(--gold) 45%,transparent)}
+.status{text-align:center;font-size:14px;opacity:.8;margin:6px 0 18px;min-height:20px}
+.peek{display:inline-block;background:var(--accent);color:#fff;font-family:Cinzel,serif;font-size:11px;padding:2px 8px;border-radius:6px;margin-left:6px;letter-spacing:.08em}
+
+/* the calendar board */
+.board{
+  position:relative;padding:18px;border-radius:22px;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(0,0,0,.25));
+  border:2px solid color-mix(in srgb,var(--gold) 60%,transparent);
+  box-shadow:0 20px 60px rgba(0,0,0,.6), inset 0 0 40px rgba(0,0,0,.4);
+}
+.board::before{content:"";position:absolute;inset:7px;border-radius:16px;border:1px dashed color-mix(in srgb,var(--gold) 35%,transparent);pointer-events:none}
+#grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(92px,1fr);gap:12px;grid-auto-flow:dense}
+.door{
+  position:relative;border:0;padding:0;cursor:pointer;border-radius:10px;color:var(--gold);
+  background:linear-gradient(150deg,var(--door2),var(--door1));
+  box-shadow:0 6px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -3px 6px rgba(0,0,0,.35);
+  transform-origin:left center; transition:transform .25s, box-shadow .25s, filter .25s;
+  overflow:hidden; perspective:600px;
+}
+.door::before{content:"";position:absolute;inset:5px;border-radius:7px;border:1.5px solid color-mix(in srgb,var(--gold) 70%,transparent);pointer-events:none}
+body[data-mode="bdsm"] .door::before{border:2px dashed var(--stitch);inset:6px}
+.door::after{ /* sheen */
+  content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 60%);
+  transform:translateX(-120%);transition:transform .8s;
+}
+.door:hover::after{transform:translateX(120%)}
+.door:hover{transform:translateY(-3px) rotateY(-8deg);box-shadow:0 12px 22px rgba(0,0,0,.55)}
+.door .num{
+  position:relative;z-index:1;font-family:"Cinzel",serif;font-weight:800;font-size:clamp(26px,4.4vw,40px);
+  background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));
+}
+.door .motif{position:absolute;width:24px;height:24px;opacity:.85;color:var(--gold)}
+.door .m1{top:9px;right:9px}.door .m2{bottom:9px;left:9px;transform:rotate(-12deg)}
+.door .tag{position:absolute;left:0;right:0;bottom:8px;font-size:10px;font-family:Cinzel,serif;letter-spacing:.12em;opacity:.8}
+.door.wide{grid-column:span 2}
+.door.big{grid-column:span 2;grid-row:span 2}
+.door.big .num{font-size:clamp(46px,8vw,78px)}
+.door.big .motif{width:34px;height:34px}
+.door.locked{filter:saturate(.55) brightness(.75)}
+.door.locked .lock{position:absolute;top:8px;left:9px;width:15px;height:15px;opacity:.75;z-index:2}
+.door.today{animation:glow 1.8s infinite ease-in-out}
+@keyframes glow{0%,100%{box-shadow:0 0 0 2px var(--gold),0 0 14px color-mix(in srgb,var(--gold) 60%,transparent)}50%{box-shadow:0 0 0 2px var(--gold2),0 0 30px var(--gold)}}
+.door.opened{background:radial-gradient(circle at 50% 40%,#3b0d18,#14050a)}
+body[data-mode="bdsm"] .door.opened{background:radial-gradient(circle at 50% 40%,#241318,#060506)}
+.door.opened .num{opacity:.65}
+.door.opened .tick{position:absolute;top:7px;right:9px;font-size:13px;color:var(--gold);z-index:2;font-family:Cinzel,serif}
+.door.opened .motif{opacity:.3}
+
+.howto{margin:26px auto 0;max-width:720px;text-align:center;font-size:15px;line-height:1.6;opacity:.9}
+.howto b{font-family:Cinzel,serif;color:var(--gold);letter-spacing:.05em}
+footer{margin:22px auto 0;max-width:720px;text-align:center;font-size:13px;line-height:1.6;opacity:.7;
+  border-top:1px solid color-mix(in srgb,var(--gold) 30%,transparent);padding-top:14px}
+
+/* modal */
+#modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:14px;
+  background:rgba(5,0,3,.82);backdrop-filter:blur(4px)}
+#modal.show{display:flex}
+.panel{width:min(480px,100%);max-height:100%;overflow:auto;text-align:center}
+#stage{width:100%;height:auto;aspect-ratio:3/4;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.7);display:block;background:#000}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.btns button{font-family:Cinzel,serif;font-weight:800;font-size:13px;letter-spacing:.06em;padding:11px 14px;border-radius:10px;cursor:pointer;
+  border:1.5px solid color-mix(in srgb,var(--gold) 60%,transparent);background:rgba(255,255,255,.06);color:var(--ink)}
+.btns button.primary{background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,var(--gold3));color:#220510;border-color:transparent}
+.btns button:disabled{opacity:.55;cursor:wait}
+.story{margin:12px 0 0;text-align:left;padding:14px 16px 15px;border-radius:12px;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(0,0,0,.25));border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+  border-left:3px solid var(--gold)}
+.story[hidden]{display:none}
+.story .kicker{font-family:Cinzel,serif;font-weight:800;font-size:11px;letter-spacing:.16em;color:var(--accent);margin:0 0 4px}
+.story h3{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:20px;color:var(--gold);line-height:1.25}
+.story .place{margin:2px 0 10px;font-style:italic;font-size:14px;opacity:.75}
+.story p.body{margin:0;font-size:15px;line-height:1.65;opacity:.92}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;z-index:30;
+  background:linear-gradient(180deg,var(--door2),var(--door1));color:var(--ink);border:1.5px solid var(--gold);
+  padding:11px 18px;border-radius:12px;font-size:14px;transition:.3s;max-width:90vw;text-align:center;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:640px){
+  #grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(84px,1fr);gap:9px}
+  .board{padding:12px}
+}
+</style>
+</head>
+<body data-mode="kinky">
+<canvas id="snow"></canvas>
+<div class="wrap">
+  <div id="lights"></div>
+  <header>
+    <h1 id="title">Kinky Countdown</h1>
+    <p class="sub" id="subtitle"></p>
+  </header>
+  <div class="modes" id="modes"></div>
+  <p class="status" id="status"></p>
+  <div class="board"><div id="grid"></div></div>
+  <footer>
+    Play safe and play nice. Skip or swap any task that isn't right for you. Proof is always optional. If you're under restrictions from a Dom or a lock, your rules come first. Safewords always win. Nothing goes round the neck.
+    Skins go in the right channel, and only to people who want them. Over-18s only.
+  </footer>
+</div>
+
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="panel">
+    <canvas id="stage" width="480" height="640"></canvas>
+    <p class="sr" id="srtask" aria-live="polite"></p>
+    <div class="story" id="story" hidden>
+      <p class="kicker">Around the world</p>
+      <h3 id="storyTitle"></h3>
+      <p class="place" id="storyPlace"></p>
+      <p class="body" id="storyBody"></p>
+    </div>
+    <div class="btns">
+      <button class="primary" id="gifBtn">Save GIF</button>
+      <button id="shareBtn" style="display:none">Share GIF</button>
+      <button id="copyBtn">Copy Discord text</button>
+      <button id="replayBtn">Replay</button>
+      <button id="closeBtn">Close</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* gifenc v1.0.3 — MIT © Matt DesLauriers */
+(function(){var X={signature:"GIF",version:"89a",trailer:59,extensionIntroducer:33,applicationExtensionLabel:255,graphicControlExtensionLabel:249,imageSeparator:44,signatureSize:3,versionSize:3,globalColorTableFlagMask:128,colorResolutionMask:112,sortFlagMask:8,globalColorTableSizeMask:7,applicationIdentifierSize:8,applicationAuthCodeSize:3,disposalMethodMask:28,userInputFlagMask:2,transparentColorFlagMask:1,localColorTableFlagMask:128,interlaceFlagMask:64,idSortFlagMask:32,localColorTableSizeMask:7};function F(t=256){let e=0,s=new Uint8Array(t);return{get buffer(){return s.buffer},reset(){e=0},bytesView(){return s.subarray(0,e)},bytes(){return s.slice(0,e)},writeByte(r){n(e+1),s[e]=r,e++},writeBytes(r,o=0,i=r.length){n(e+i);for(let c=0;c<i;c++)s[e++]=r[c+o]},writeBytesView(r,o=0,i=r.byteLength){n(e+i),s.set(r.subarray(o,o+i),e),e+=i}};function n(r){var o=s.length;if(o>=r)return;var i=1024*1024;r=Math.max(r,o*(o<i?2:1.125)>>>0),o!=0&&(r=Math.max(r,256));let c=s;s=new Uint8Array(r),e>0&&s.set(c.subarray(0,e),0)}}var O=12,J=5003,lt=[0,1,3,7,15,31,63,127,255,511,1023,2047,4095,8191,16383,32767,65535];function at(t,e,s,n,r=F(512),o=new Uint8Array(256),i=new Int32Array(J),c=new Int32Array(J)){let x=i.length,a=Math.max(2,n);o.fill(0),c.fill(0),i.fill(-1);let l=0,f=0,g=a+1,h=g,b=!1,w=h,_=(1<<w)-1,u=1<<g-1,k=u+1,B=u+2,p=0,A=s[0],z=0;for(let y=x;y<65536;y*=2)++z;z=8-z,r.writeByte(a),I(u);let d=s.length;for(let y=1;y<d;y++){t:{let m=s[y],v=(m<<O)+A,M=m<<z^A;if(i[M]===v){A=c[M];break t}let V=M===0?1:x-M;for(;i[M]>=0;)if(M-=V,M<0&&(M+=x),i[M]===v){A=c[M];break t}I(A),A=m,B<1<<O?(c[M]=B++,i[M]=v):(i.fill(-1),B=u+2,b=!0,I(u))}}return I(A),I(k),r.writeByte(0),r.bytesView();function I(y){for(l&=lt[f],f>0?l|=y<<f:l=y,f+=w;f>=8;)o[p++]=l&255,p>=254&&(r.writeByte(p),r.writeBytesView(o,0,p),p=0),l>>=8,f-=8;if((B>_||b)&&(b?(w=h,_=(1<<w)-1,b=!1):(++w,_=w===O?1<<w:(1<<w)-1)),y==k){for(;f>0;)o[p++]=l&255,p>=254&&(r.writeByte(p),r.writeBytesView(o,0,p),p=0),l>>=8,f-=8;p>0&&(r.writeByte(p),r.writeBytesView(o,0,p),p=0)}}}var $=at;function D(t,e,s){return t<<8&63488|e<<2&992|s>>3}function G(t,e,s,n){return t>>4|e&240|(s&240)<<4|(n&240)<<8}function j(t,e,s){return t>>4<<8|e&240|s>>4}function R(t,e,s){return t<e?e:t>s?s:t}function T(t){return t*t}function tt(t,e,s){var n=0,r=1e100;let o=t[e],i=o.cnt,c=o.ac,x=o.rc,a=o.gc,l=o.bc;for(var f=o.fw;f!=0;f=t[f].fw){let h=t[f],b=h.cnt,w=i*b/(i+b);if(!(w>=r)){var g=0;s&&(g+=w*T(h.ac-c),g>=r)||(g+=w*T(h.rc-x),!(g>=r)&&(g+=w*T(h.gc-a),!(g>=r)&&(g+=w*T(h.bc-l),!(g>=r)&&(r=g,n=f))))}}o.err=r,o.nn=n}function Q(){return{ac:0,rc:0,gc:0,bc:0,cnt:0,nn:0,fw:0,bk:0,tm:0,mtm:0,err:0}}function ut(t,e){let s=e==="rgb444"?4096:65536,n=new Array(s),r=t.length;if(e==="rgba4444")for(let o=0;o<r;++o){let i=t[o],c=i>>24&255,x=i>>16&255,a=i>>8&255,l=i&255,f=G(l,a,x,c),g=f in n?n[f]:n[f]=Q();g.rc+=l,g.gc+=a,g.bc+=x,g.ac+=c,g.cnt++}else if(e==="rgb444")for(let o=0;o<r;++o){let i=t[o],c=i>>16&255,x=i>>8&255,a=i&255,l=j(a,x,c),f=l in n?n[l]:n[l]=Q();f.rc+=a,f.gc+=x,f.bc+=c,f.cnt++}else for(let o=0;o<r;++o){let i=t[o],c=i>>16&255,x=i>>8&255,a=i&255,l=D(a,x,c),f=l in n?n[l]:n[l]=Q();f.rc+=a,f.gc+=x,f.bc+=c,f.cnt++}return n}function H(t,e,s={}){let{format:n="rgb565",clearAlpha:r=!0,clearAlphaColor:o=0,clearAlphaThreshold:i=0,oneBitAlpha:c=!1}=s;if(!t||!t.buffer)throw new Error("quantize() expected RGBA Uint8Array data");if(!(t instanceof Uint8Array)&&!(t instanceof Uint8ClampedArray))throw new Error("quantize() expected RGBA Uint8Array data");let x=new Uint32Array(t.buffer),a=s.useSqrt!==!1,l=n==="rgba4444",f=ut(x,n),g=f.length,h=g-1,b=new Uint32Array(g+1);for(var w=0,u=0;u<g;++u){let C=f[u];if(C!=null){var _=1/C.cnt;l&&(C.ac*=_),C.rc*=_,C.gc*=_,C.bc*=_,f[w++]=C}}T(e)/w<.022&&(a=!1);for(var u=0;u<w-1;++u)f[u].fw=u+1,f[u+1].bk=u,a&&(f[u].cnt=Math.sqrt(f[u].cnt));a&&(f[u].cnt=Math.sqrt(f[u].cnt));var k,B,p;for(u=0;u<w;++u){tt(f,u,!1);var A=f[u].err;for(B=++b[0];B>1&&(p=B>>1,!(f[k=b[p]].err<=A));B=p)b[B]=k;b[B]=u}var z=w-e;for(u=0;u<z;){for(var d;;){var I=b[1];if(d=f[I],d.tm>=d.mtm&&f[d.nn].mtm<=d.tm)break;d.mtm==h?I=b[1]=b[b[0]--]:(tt(f,I,!1),d.tm=u);var A=f[I].err;for(B=1;(p=B+B)<=b[0]&&(p<b[0]&&f[b[p]].err>f[b[p+1]].err&&p++,!(A<=f[k=b[p]].err));B=p)b[B]=k;b[B]=I}var y=f[d.nn],m=d.cnt,v=y.cnt,_=1/(m+v);l&&(d.ac=_*(m*d.ac+v*y.ac)),d.rc=_*(m*d.rc+v*y.rc),d.gc=_*(m*d.gc+v*y.gc),d.bc=_*(m*d.bc+v*y.bc),d.cnt+=y.cnt,d.mtm=++u,f[y.bk].fw=y.fw,f[y.fw].bk=y.bk,y.mtm=h}let M=[];var V=0;for(u=0;;++V){let L=R(Math.round(f[u].rc),0,255),C=R(Math.round(f[u].gc),0,255),Y=R(Math.round(f[u].bc),0,255),E=255;if(l){if(E=R(Math.round(f[u].ac),0,255),c){let st=typeof c=="number"?c:127;E=E<=st?0:255}r&&E<=i&&(L=C=Y=o,E=0)}let K=l?[L,C,Y,E]:[L,C,Y];if(xt(M,K)||M.push(K),(u=f[u].fw)==0)break}return M}function xt(t,e){for(let s=0;s<t.length;s++){let n=t[s],r=n[0]===e[0]&&n[1]===e[1]&&n[2]===e[2],o=n.length>=4&&e.length>=4?n[3]===e[3]:!0;if(r&&o)return!0}return!1}function U(t,e){var s=0,n;for(n=0;n<t.length;n++){let r=t[n]-e[n];s+=r*r}return s}function P(t,e){return e>1?Math.round(t/e)*e:t}function et(t,{roundRGB:e=5,roundAlpha:s=10,oneBitAlpha:n=null}={}){let r=new Uint32Array(t.buffer);for(let o=0;o<r.length;o++){let i=r[o],c=i>>24&255,x=i>>16&255,a=i>>8&255,l=i&255;if(c=P(c,s),n){let f=typeof n=="number"?n:127;c=c<=f?0:255}l=P(l,e),a=P(a,e),x=P(x,e),r[o]=c<<24|x<<16|a<<8|l<<0}}function nt(t,e,s="rgb565"){if(!t||!t.buffer)throw new Error("quantize() expected RGBA Uint8Array data");if(!(t instanceof Uint8Array)&&!(t instanceof Uint8ClampedArray))throw new Error("quantize() expected RGBA Uint8Array data");if(e.length>256)throw new Error("applyPalette() only works with 256 colors or less");let n=new Uint32Array(t.buffer),r=n.length,o=s==="rgb444"?4096:65536,i=new Uint8Array(r),c=new Array(o),x=s==="rgba4444";if(s==="rgba4444")for(let a=0;a<r;a++){let l=n[a],f=l>>24&255,g=l>>16&255,h=l>>8&255,b=l&255,w=G(b,h,g,f),_=w in c?c[w]:c[w]=gt(b,h,g,f,e);i[a]=_}else{let a=s==="rgb444"?j:D;for(let l=0;l<r;l++){let f=n[l],g=f>>16&255,h=f>>8&255,b=f&255,w=a(b,h,g),_=w in c?c[w]:c[w]=bt(b,h,g,e);i[l]=_}}return i}function gt(t,e,s,n,r){let o=0,i=1e100;for(let c=0;c<r.length;c++){let x=r[c],a=x[3],l=q(a-n);if(l>i)continue;let f=x[0];if(l+=q(f-t),l>i)continue;let g=x[1];if(l+=q(g-e),l>i)continue;let h=x[2];l+=q(h-s),!(l>i)&&(i=l,o=c)}return o}function bt(t,e,s,n){let r=0,o=1e100;for(let i=0;i<n.length;i++){let c=n[i],x=c[0],a=q(x-t);if(a>o)continue;let l=c[1];if(a+=q(l-e),a>o)continue;let f=c[2];a+=q(f-s),!(a>o)&&(o=a,r=i)}return r}function rt(t,e,s=5){if(!t.length||!e.length)return;let n=t.map(i=>i.slice(0,3)),r=s*s,o=t[0].length;for(let i=0;i<e.length;i++){let c=e[i];c.length<o?c=[c[0],c[1],c[2],255]:c.length>o?c=c.slice(0,3):c=c.slice();let x=N(n,c.slice(0,3),U),a=x[0],l=x[1];l>0&&l<=r&&(t[a]=c)}}function q(t){return t*t}function W(t,e,s=U){let n=Infinity,r=-1;for(let o=0;o<t.length;o++){let i=t[o],c=s(e,i);c<n&&(n=c,r=o)}return r}function N(t,e,s=U){let n=Infinity,r=-1;for(let o=0;o<t.length;o++){let i=t[o],c=s(e,i);c<n&&(n=c,r=o)}return[r,n]}function ot(t,e,s=U){return t[W(t,e,s)]}function ct(t={}){let{initialCapacity:e=4096,auto:s=!0}=t,n=F(e),r=5003,o=new Uint8Array(256),i=new Int32Array(r),c=new Int32Array(r),x=!1;return{reset(){n.reset(),x=!1},finish(){n.writeByte(X.trailer)},bytes(){return n.bytes()},bytesView(){return n.bytesView()},get buffer(){return n.buffer},get stream(){return n},writeHeader:a,writeFrame(l,f,g,h={}){let{transparent:b=!1,transparentIndex:w=0,delay:_=0,palette:u=null,repeat:k=0,colorDepth:B=8,dispose:p=-1}=h,A=!1;if(s?x||(A=!0,a(),x=!0):A=Boolean(h.first),f=Math.max(0,Math.floor(f)),g=Math.max(0,Math.floor(g)),A){if(!u)throw new Error("First frame must include a { palette } option");pt(n,f,g,u,B),it(n,u),k>=0&&dt(n,k)}let z=Math.round(_/10);wt(n,p,z,b,w);let d=Boolean(u)&&!A;ht(n,f,g,d?u:null),d&&it(n,u),yt(n,l,f,g,B,o,i,c)}};function a(){ft(n,"GIF89a")}}function wt(t,e,s,n,r){t.writeByte(33),t.writeByte(249),t.writeByte(4),r<0&&(r=0,n=!1);var o,i;n?(o=1,i=2):(o=0,i=0),e>=0&&(i=e&7),i<<=2;let c=0;t.writeByte(0|i|c|o),S(t,s),t.writeByte(r||0),t.writeByte(0)}function pt(t,e,s,n,r=8){let o=1,i=0,c=Z(n.length)-1,x=o<<7|r-1<<4|i<<3|c,a=0,l=0;S(t,e),S(t,s),t.writeBytes([x,a,l])}function dt(t,e){t.writeByte(33),t.writeByte(255),t.writeByte(11),ft(t,"NETSCAPE2.0"),t.writeByte(3),t.writeByte(1),S(t,e),t.writeByte(0)}function it(t,e){let s=1<<Z(e.length);for(let n=0;n<s;n++){let r=[0,0,0];n<e.length&&(r=e[n]),t.writeByte(r[0]),t.writeByte(r[1]),t.writeByte(r[2])}}function ht(t,e,s,n){if(t.writeByte(44),S(t,0),S(t,0),S(t,e),S(t,s),n){let r=0,o=0,i=Z(n.length)-1;t.writeByte(128|r|o|0|i)}else t.writeByte(0)}function yt(t,e,s,n,r=8,o,i,c){$(s,n,e,r,t,o,i,c)}function S(t,e){t.writeByte(e&255),t.writeByte(e>>8&255)}function ft(t,e){for(var s=0;s<e.length;s++)t.writeByte(e.charCodeAt(s))}function Z(t){return Math.max(Math.ceil(Math.log2(t)),1)}var Bt=ct;
+
+
+window.GIFENC={GIFEncoder:ct,quantize:H,applyPalette:nt};})();
+</script>
+
+<script>
+(() => {
+"use strict";
+const W = 480, H = 640;
+const STORE_KEY = "kinkycountdown.opened.v1";
+const MODE_KEY = "kinkycountdown.mode.v1";
+const PEEK = /[?&]peek\b/.test(location.search);
+const MODE_IDS = Object.keys(CONFIG.modes);
+
+/* ---------- safe storage (never wipes data it can't read) ---------- */
+function loadOpened(){
+  let base = {}; MODE_IDS.forEach(m => base[m] = []);
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (d && typeof d === "object") for (const k in d) if (Array.isArray(d[k])) base[k] = d[k].filter(n => Number.isInteger(n));
+    }
+  } catch(e) {
+    try { const raw = localStorage.getItem(STORE_KEY); if (raw) localStorage.setItem(STORE_KEY + ".backup", raw); } catch(_){}
+  }
+  return base;
+}
+function saveOpened(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(opened)); } catch(e){} }
+let opened = loadOpened();
+let mode = (() => { try { const m = localStorage.getItem(MODE_KEY); return MODE_IDS.includes(m) ? m : MODE_IDS[0]; } catch(e){ return MODE_IDS[0]; } })();
+
+/* ---------- dates ---------- */
+function londonToday(){
+  const parts = new Intl.DateTimeFormat("en-GB",{timeZone:CONFIG.timeZone,year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date());
+  const g = t => +parts.find(p => p.type === t).value;
+  return {y:g("year"), m:g("month"), d:g("day")};
+}
+function isUnlocked(day){
+  if (!CONFIG.lockByDate || PEEK) return true;
+  const t = londonToday();
+  if (t.y > CONFIG.year) return true;
+  if (t.y < CONFIG.year) return false;
+  return t.m === 12 && t.d >= day;
+}
+function todayDay(){
+  const t = londonToday();
+  return (t.y === CONFIG.year && t.m === 12 && t.d <= 24) ? t.d : 0;
+}
+
+/* ---------- little SVG motifs ---------- */
+const SVG = {
+  star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.6 7 .5-5.4 4.5 1.7 6.9L12 16.8 6.1 20.5l1.7-6.9L2.4 9.1l7-.5z"/></svg>',
+  snow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.5 0 5.8 3.5 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>',
+  holly:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 13C8 13 6 10 2 11c1-2 0-4 1-6 2 1 5 0 6 2 1 1 2 3 2 6zM13 13c3 0 5-3 9-2-1-2 0-4-1-6-2 1-5 0-6 2-1 1-2 3-2 6z" opacity=".8"/><circle cx="10" cy="16" r="2.3"/><circle cx="14" cy="16" r="2.3"/><circle cx="12" cy="19.5" r="2.3"/></svg>',
+  cane:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 22V8a4 4 0 0 1 8 0v1"/><path d="M8 22V8a4 4 0 0 1 8 0v1" stroke="#000" stroke-opacity=".45" stroke-dasharray="2 3"/></svg>',
+  lips:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 12c2-3 4.5-5 7-5 1.3 0 2.2.7 3 1.5.8-.8 1.7-1.5 3-1.5 2.5 0 5 2 7 5-2 4-6 6-10 6S4 16 2 12zm3 .2c2 .9 4.4 1.3 7 1.3s5-.4 7-1.3c-2.2-.3-4.6-.6-7-.6s-4.8.3-7 .6z"/></svg>',
+  bow:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 11c-2-4-8-6-9-3s4 5 9 3zm0 0c2-4 8-6 9-3s-4 5-9 3z"/><path d="M11 11l-4 9 3-1 1 3 1-11zm2 0l4 9-3-1-1 3-1-11z" opacity=".8"/><circle cx="12" cy="11" r="2"/></svg>',
+  cuffs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="15" r="4.3"/><circle cx="18" cy="15" r="4.3"/><path d="M9.5 11.5c1-1.5 1.7-2.3 2.5-2.3s1.5.8 2.5 2.3" stroke-dasharray="1.6 1.4"/></svg>',
+  ring:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9h14"/><path d="M6 9a6 6 0 0 0 12 0"/><rect x="9" y="4" width="6" height="5" rx="1"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5v11h-13V10zm2.2 0h5.6V7a2.8 2.8 0 0 0-5.6 0z"/></svg>'
+};
+const MOTIFS = { kinky:["star","holly","heart","cane","lips","bow","snow"], bdsm:["cuffs","ring","star","heart","holly","snow","lips"] };
+
+/* calendar layout: shuffled like a real advent calendar */
+const ORDER = [13,7,24,2,19,10,5,21,16,1,11,18,8,3,22,14,6,23,12,4,20,9,15,17];
+const WIDE = new Set([6,13,18]);
+
+/* ---------- themes ---------- */
+const themeOf = day => (CONFIG.themes || {})[day] || null;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- build page ---------- */
+const $ = id => document.getElementById(id);
+document.title = CONFIG.title;
+$("title").textContent = CONFIG.title;
+$("subtitle").textContent = CONFIG.subtitle;
+
+MODE_IDS.forEach(id => {
+  const b = document.createElement("button");
+  b.textContent = CONFIG.modes[id].label; b.dataset.mode = id;
+  b.onclick = () => { mode = id; try{localStorage.setItem(MODE_KEY,id)}catch(e){} render(); };
+  $("modes").appendChild(b);
+});
+
+function render(){
+  document.body.dataset.mode = mode;
+  [...$("modes").children].forEach(b => b.classList.toggle("on", b.dataset.mode === mode));
+  const g = $("grid"); g.innerHTML = "";
+  const td = todayDay();
+  const motifs = MOTIFS[mode] || MOTIFS.kinky;
+  ORDER.forEach((day, i) => {
+    const b = document.createElement("button");
+    b.className = "door" + (day === 24 ? " big" : WIDE.has(day) ? " wide" : "");
+    const unlocked = isUnlocked(day), isOpen = (opened[mode]||[]).includes(day);
+    if (!unlocked) b.classList.add("locked");
+    if (isOpen) b.classList.add("opened");
+    if (day === td && !isOpen) b.classList.add("today");
+    b.setAttribute("aria-label", `Day ${day}` + (unlocked ? "" : ", locked") + (isOpen ? ", opened" : ""));
+    b.innerHTML =
+      `<span class="motif m1">${SVG[motifs[i % motifs.length]]}</span>` +
+      ((themeOf(day) || day === 24 || (day === td && !isOpen)) ? "" : `<span class="motif m2">${SVG[motifs[(i*3+2) % motifs.length]]}</span>`) +
+      (!unlocked ? `<span class="lock">${SVG.lock}</span>` : "") +
+      (isOpen ? `<span class="tick">✓</span>` : "") +
+      `<span class="num">${day}</span>` +
+      (day === td && !isOpen ? `<span class="tag">TODAY</span>` : themeOf(day) ? `<span class="tag">${esc(themeOf(day).tag || "").toUpperCase()}</span>` : day === 24 ? `<span class="tag">CHRISTMAS EVE</span>` : "");
+    b.onclick = () => unlocked ? openDoor(day) : toast(`Patience, naughty one. Door ${day} opens on ${day} December.`);
+    g.appendChild(b);
+  });
+  const t = londonToday();
+  let s;
+  if (PEEK) s = `All doors unlocked<span class="peek">PEEK MODE</span>`;
+  else if (!CONFIG.lockByDate) s = "Every door is open. Choose wisely.";
+  else if (t.y === CONFIG.year && t.m === 12 && t.d <= 24) s = `It's ${t.d} December. Door ${t.d} is waiting for you.`;
+  else if (t.y < CONFIG.year || (t.y === CONFIG.year && t.m < 12)) s = "The first door opens on 1 December. Be good until then (or don't).";
+  else s = "Christmas has come. Every door is open for re-reading.";
+  $("status").innerHTML = s;
+}
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2600); }
+
+/* ---------- background snow ---------- */
+(function snow(){
+  const c = $("snow"), x = c.getContext("2d"); let flakes = [];
+  function size(){ c.width = innerWidth*devicePixelRatio; c.height = innerHeight*devicePixelRatio;
+    flakes = Array.from({length: Math.min(110, Math.floor(innerWidth/9))}, () => ({x:Math.random(),y:Math.random(),r:Math.random()*2+.6,s:Math.random()*.4+.15,w:Math.random()*6.28})); }
+  size(); addEventListener("resize", size);
+  (function tick(){
+    x.clearRect(0,0,c.width,c.height); x.fillStyle="rgba(255,255,255,.75)";
+    for (const f of flakes){ f.y += f.s/innerHeight*1.6; f.w += .01; if (f.y>1.02){f.y=-.02;f.x=Math.random();}
+      x.beginPath(); x.arc((f.x+Math.sin(f.w)*.01)*c.width, f.y*c.height, f.r*devicePixelRatio, 0, 6.283); x.fill(); }
+    requestAnimationFrame(tick);
+  })();
+})();
+
+/* ---------- fairy lights ---------- */
+(function lights(){
+  const el = $("lights"), n = 22;
+  el.innerHTML = `<svg viewBox="0 0 100 56" preserveAspectRatio="none"><path d="M0 6 Q12.5 30 25 8 T50 8 T75 8 T100 6" fill="none" stroke="#1e3a20" stroke-width=".5" vector-effect="non-scaling-stroke" style="stroke-width:2px"/></svg>`;
+  const cols = ["#ff3355","#ffd166","#5be37a","#6ec8ff","#ff9de2"];
+  for (let i=0;i<n;i++){
+    const u = (i+.5)/n, xx = u*100;
+    // approximate the wavy wire
+    const seg = (u*4)%1, yy = (u<.25? 6+ (Math.sin(seg*Math.PI))*14 : 8 + Math.sin(seg*Math.PI)*12);
+    const b = document.createElement("span"); b.className="bulb";
+    const c = cols[i%cols.length];
+    b.style.cssText = `left:${xx}%;top:${yy+3}px;background:radial-gradient(circle at 40% 35%,#fff,${c} 45%,${c});box-shadow:0 0 10px 2px ${c};animation-delay:${(i*0.37)%2.4}s`;
+    el.appendChild(b);
+  }
+})();
+
+/* =================================================================
+   CANVAS SCENE — the same renderer drives the modal and the GIF
+   ================================================================= */
+const THEME = {
+  kinky:{ bg1:"#2a0610", bg2:"#5a0e24", door1:"#8f1129", door2:"#d42c52", ribbon1:"#f7d77f", ribbon2:"#b8862e",
+          gold:"#efcd74", gold2:"#fff3c8", gold3:"#a8782a", inner1:"#1c0409", inner2:"#3d0a17", accent:"#ff7aa8", ink:"#fdf2e3" },
+  bdsm: { bg1:"#060507", bg2:"#2a0d16", door1:"#141113", door2:"#34292d", ribbon1:"#2a2427", ribbon2:"#0c0a0b",
+          gold:"#dcd6cc", gold2:"#ffffff", gold3:"#8d847a", inner1:"#070506", inner2:"#22090f", accent:"#d4183a", ink:"#f4eee8", stitch:"#c2183a" }
+};
+const WIN = {x:40, y:118, w:400, h:470};
+
+function rng(seed){ let s = seed>>>0 || 1; return () => (s = (s*1664525 + 1013904223)>>>0) / 4294967296; }
+function goldGrad(ctx, y0, y1, T){ const g = ctx.createLinearGradient(0,y0,0,y1); g.addColorStop(0,T.gold2); g.addColorStop(.5,T.gold); g.addColorStop(1,T.gold3); return g; }
+function rr(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function starPath(ctx,cx,cy,r1,r2,n=5,rot=-Math.PI/2){ ctx.beginPath(); for(let i=0;i<n*2;i++){const r=i%2?r2:r1,a=rot+i*Math.PI/n; ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);} ctx.closePath(); }
+function sparkle(ctx,x,y,s,a,col){ ctx.save(); ctx.globalAlpha=a; ctx.fillStyle=col; starPath(ctx,x,y,s,s*.22,4,0); ctx.fill(); ctx.restore(); }
+
+function wrapLines(ctx, text, maxW){
+  const words = text.split(/\s+/), lines = []; let line = "";
+  for (const w of words){ const t = line ? line+" "+w : w; if (ctx.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line); return lines;
+}
+function fitText(ctx, text, maxW, maxH){
+  for (let size = 30; size >= 15; size--){
+    ctx.font = `500 ${size}px "Playfair Display", Georgia, serif`;
+    const lines = wrapLines(ctx, text, maxW), lh = size*1.32;
+    if (lines.length*lh <= maxH) return {size, lines, lh};
+  }
+  ctx.font = `500 15px "Playfair Display", Georgia, serif`;
+  return {size:15, lines:wrapLines(ctx,text,maxW), lh:15*1.32};
+}
+
+/* door face is pre-rendered, then drawn in perspective strips */
+const doorCache = {};
+function doorFace(day, modeId){
+  const key = modeId+day; if (doorCache[key]) return doorCache[key];
+  const T = THEME[modeId], c = document.createElement("canvas"); c.width = WIN.w; c.height = WIN.h;
+  const x = c.getContext("2d"), w = WIN.w, h = WIN.h;
+  // panel
+  let g = x.createLinearGradient(0,0,w,h); g.addColorStop(0,T.door2); g.addColorStop(1,T.door1);
+  x.fillStyle = g; x.fillRect(0,0,w,h);
+  if (modeId === "bdsm"){ // leather grain
+    const r = rng(day*97); x.fillStyle="rgba(255,255,255,.035)";
+    for (let i=0;i<900;i++){ x.fillRect(r()*w, r()*h, 1.5, 1.5); }
+  } else { // velvet sheen
+    g = x.createRadialGradient(w*.3,h*.25,10,w*.3,h*.25,w*.9); g.addColorStop(0,"rgba(255,255,255,.16)"); g.addColorStop(1,"rgba(0,0,0,0)");
+    x.fillStyle=g; x.fillRect(0,0,w,h);
+  }
+  // frame
+  if (modeId === "bdsm"){
+    x.strokeStyle = T.stitch; x.lineWidth = 3; x.setLineDash([10,7]); rr(x,16,16,w-32,h-32,10); x.stroke(); x.setLineDash([]);
+    x.strokeStyle = "rgba(0,0,0,.6)"; x.lineWidth = 2; rr(x,8,8,w-16,h-16,12); x.stroke();
+  } else {
+    x.strokeStyle = goldGrad(x,0,h,T); x.lineWidth = 4; rr(x,14,14,w-28,h-28,12); x.stroke();
+    x.lineWidth = 1.5; rr(x,24,24,w-48,h-48,8); x.stroke();
+  }
+  // ribbon / strap
+  const ry = h*.64;
+  if (modeId === "bdsm"){
+    // leather strap with silver buckle across, and a D-ring
+    g = x.createLinearGradient(0,ry-26,0,ry+26); g.addColorStop(0,"#000"); g.addColorStop(.5,"#2a2326"); g.addColorStop(1,"#000");
+    x.fillStyle = g; x.fillRect(0,ry-24,w,48);
+    x.strokeStyle = T.stitch; x.lineWidth = 2; x.setLineDash([7,6]);
+    x.beginPath(); x.moveTo(0,ry-16); x.lineTo(w,ry-16); x.moveTo(0,ry+16); x.lineTo(w,ry+16); x.stroke(); x.setLineDash([]);
+    // buckle
+    x.strokeStyle = goldGrad(x,ry-34,ry+34,T); x.lineWidth = 7; rr(x,w*.5-34,ry-34,68,68,10); x.stroke();
+    x.lineWidth = 5; x.beginPath(); x.moveTo(w*.5,ry-34); x.lineTo(w*.5,ry+34); x.stroke();
+    // holes
+    x.fillStyle = "#000"; for (let i=0;i<4;i++){ x.beginPath(); x.arc(w*.5+60+i*30,ry,4.5,0,6.283); x.fill(); }
+    // D-ring at top
+    x.strokeStyle = goldGrad(x,40,90,T); x.lineWidth = 6;
+    x.beginPath(); x.moveTo(w/2-26,52); x.lineTo(w/2+26,52); x.arc(w/2,52,26,0,Math.PI); x.stroke();
+  } else {
+    g = x.createLinearGradient(0,ry-22,0,ry+22); g.addColorStop(0,T.ribbon2); g.addColorStop(.5,T.ribbon1); g.addColorStop(1,T.ribbon2);
+    x.fillStyle = g; x.fillRect(0,ry-20,w,40);
+    g = x.createLinearGradient(w/2-20,0,w/2+20,0); g.addColorStop(0,T.ribbon2); g.addColorStop(.5,T.ribbon1); g.addColorStop(1,T.ribbon2);
+    x.fillStyle = g; x.fillRect(w/2-20,0,40,h);
+    // bow
+    x.save(); x.translate(w/2, ry);
+    x.fillStyle = T.ribbon1; x.strokeStyle = T.ribbon2; x.lineWidth = 3;
+    for (const s of [-1,1]){
+      x.beginPath(); x.moveTo(0,0); x.bezierCurveTo(s*30,-70,s*110,-50,s*80,0); x.bezierCurveTo(s*110,40,s*40,30,0,0); x.fill(); x.stroke();
+      x.beginPath(); x.moveTo(s*6,6); x.lineTo(s*50,80); x.lineTo(s*34,78); x.lineTo(s*30,96); x.lineTo(s*2,10); x.closePath(); x.fill(); x.stroke();
+    }
+    x.beginPath(); x.arc(0,0,17,0,6.283); x.fill(); x.stroke();
+    x.restore();
+  }
+  // number
+  x.textAlign = "center"; x.textBaseline = "middle";
+  x.font = `800 150px "Cinzel", Georgia, serif`;
+  x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = 12; x.shadowOffsetY = 5;
+  x.fillStyle = goldGrad(x, h*.32-75, h*.32+75, T);
+  x.fillText(String(day), w/2, h*.33);
+  x.shadowColor = "transparent";
+  // little stars
+  x.fillStyle = T.gold;
+  [[46,48,9],[w-46,48,9],[46,h-46,7],[w-46,h-46,7]].forEach(([a,b,s]) => { starPath(x,a,b,s,s*.42); x.fill(); });
+  // knob
+  x.fillStyle = goldGrad(x, h*.5-12, h*.5+12, T); x.beginPath(); x.arc(w-40, h*.5, 10, 0, 6.283); x.fill();
+  return (doorCache[key] = c);
+}
+function doorBack(modeId){
+  const key = "back"+modeId; if (doorCache[key]) return doorCache[key];
+  const T = THEME[modeId], c = document.createElement("canvas"); c.width = WIN.w; c.height = WIN.h; const x = c.getContext("2d");
+  const g = x.createLinearGradient(0,0,WIN.w,0); g.addColorStop(0,T.door1); g.addColorStop(1,"#000");
+  x.fillStyle = g; x.fillRect(0,0,WIN.w,WIN.h);
+  x.strokeStyle = modeId==="bdsm" ? T.stitch : T.gold3; x.lineWidth = 3; rr(x,14,14,WIN.w-28,WIN.h-28,12); x.stroke();
+  return (doorCache[key] = c);
+}
+
+function drawDoor(ctx, face, angle, alpha){
+  if (alpha <= 0) return;
+  const {x:hx, y:top, w, h} = WIN, cos = Math.cos(angle), sin = Math.sin(angle);
+  const ext = sin * h * 0.11, n = 100, sw = w/n;
+  ctx.save(); ctx.globalAlpha = alpha;
+  for (let i=0;i<n;i++){
+    const u0 = i/n, u1 = (i+1)/n;
+    const x0 = hx + u0*w*cos, x1 = hx + u1*w*cos;
+    const um = (u0+u1)/2, y = top - ext*um, hh = h + 2*ext*um;
+    const dx = Math.min(x0,x1), dw = Math.abs(x1-x0) + .8;
+    if (dw < .2) continue;
+    ctx.drawImage(face, i*sw, 0, sw, h, dx, y, dw, hh);
+  }
+  // shading
+  const fx = hx + w*cos;
+  ctx.beginPath(); ctx.moveTo(hx,top); ctx.lineTo(fx,top-ext); ctx.lineTo(fx,top+h+ext); ctx.lineTo(hx,top+h); ctx.closePath();
+  ctx.fillStyle = `rgba(0,0,0,${Math.min(.55, Math.abs(sin)*.5 + (cos<0?.2:0))})`; ctx.fill();
+  ctx.restore();
+}
+
+const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
+const clamp01 = v => Math.max(0, Math.min(1, v));
+
+/* p: 0..1 through the opening timeline; snowT: seconds for snow drift */
+function drawScene(ctx, p, snowT, info){
+  const T = THEME[info.mode], modeCfg = CONFIG.modes[info.mode];
+  ctx.save(); ctx.clearRect(0,0,W,H);
+  // background
+  let g = ctx.createRadialGradient(W/2,-60,40,W/2,H*.3,H); g.addColorStop(0,T.bg2); g.addColorStop(1,T.bg1);
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = "rgba(255,255,255,.05)";
+  for (let yy=10; yy<H; yy+=22) for (let xx=(yy/22)%2?10:21; xx<W; xx+=22){ ctx.beginPath(); ctx.arc(xx,yy,1.1,0,6.283); ctx.fill(); }
+  // outer frame
+  ctx.strokeStyle = goldGrad(ctx,0,H,T); ctx.lineWidth = 3; rr(ctx,10,10,W-20,H-20,16); ctx.stroke();
+  ctx.lineWidth = 1; ctx.setLineDash([4,5]); rr(ctx,17,17,W-34,H-34,12); ctx.stroke(); ctx.setLineDash([]);
+
+  // header
+  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  ctx.font = `400 52px "Pinyon Script", cursive`;
+  let tSize = 52; while (ctx.measureText(CONFIG.title).width > W-70 && tSize > 26){ tSize -= 2; ctx.font = `400 ${tSize}px "Pinyon Script", cursive`; }
+  ctx.fillStyle = goldGrad(ctx, 30, 80, T); ctx.shadowColor="rgba(0,0,0,.6)"; ctx.shadowBlur=8;
+  ctx.fillText(CONFIG.title, W/2, 72); ctx.shadowBlur=0;
+  ctx.font = `800 13px "Cinzel", Georgia, serif`; ctx.fillStyle = T.gold;
+  const lbl = (modeCfg.label + "  ·  " + CONFIG.year).toUpperCase().split("").join(" ");
+  ctx.fillText(lbl, W/2, 100);
+
+  // snow (deterministic)
+  const r = rng(4242); ctx.fillStyle = "rgba(255,255,255,.85)";
+  for (let i=0;i<55;i++){
+    const x0 = r()*W, y0 = r()*H, sp = 18+r()*36, sz = .8+r()*2.2, ph = r()*6.28;
+    const y = (y0 + snowT*sp) % H, x = x0 + Math.sin(snowT*.9+ph)*8;
+    ctx.globalAlpha = .45 + sz/5; ctx.beginPath(); ctx.arc(x,y,sz,0,6.283); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  // window recess
+  const {x:wx,y:wy,w:ww,h:wh} = WIN;
+  ctx.fillStyle = "rgba(0,0,0,.55)"; rr(ctx,wx-6,wy-6,ww+12,wh+12,12); ctx.fill();
+  ctx.save(); rr(ctx,wx,wy,ww,wh,8); ctx.clip();
+  g = ctx.createRadialGradient(W/2, wy+wh*.4, 20, W/2, wy+wh*.45, wh*.8); g.addColorStop(0,T.inner2); g.addColorStop(1,T.inner1);
+  ctx.fillStyle = g; ctx.fillRect(wx,wy,ww,wh);
+  // warm glow as door opens
+  const openAmt = ease(clamp01((p-.14)/.36));
+  g = ctx.createRadialGradient(W/2, wy+wh*.45, 10, W/2, wy+wh*.45, wh*.7);
+  g.addColorStop(0, `rgba(255,214,140,${.28*openAmt})`); g.addColorStop(1,"rgba(255,214,140,0)");
+  ctx.fillStyle = g; ctx.fillRect(wx,wy,ww,wh);
+
+  // task content
+  const ta = ease(clamp01((p-.48)/.22));
+  if (ta > 0){
+    ctx.globalAlpha = ta;
+    const lift = (1-ta)*14;
+    ctx.textAlign = "center";
+    ctx.font = `800 15px "Cinzel", Georgia, serif`; ctx.fillStyle = T.accent;
+    ctx.fillText(("Day " + info.day).toUpperCase().split("").join(" "), W/2, wy+46+lift);
+    ctx.font = `800 64px "Cinzel", Georgia, serif`; ctx.fillStyle = goldGrad(ctx, wy+60, wy+120, T);
+    ctx.fillText(String(info.day), W/2, wy+116+lift);
+    // divider
+    ctx.strokeStyle = T.gold; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(W/2-120, wy+140+lift); ctx.lineTo(W/2-16, wy+140+lift); ctx.moveTo(W/2+16, wy+140+lift); ctx.lineTo(W/2+120, wy+140+lift); ctx.stroke();
+    ctx.fillStyle = T.gold; starPath(ctx, W/2, wy+140+lift, 8, 3.4); ctx.fill();
+    // tradition heading
+    const th = themeOf(info.day);
+    let boxTop = wy+162;
+    if (th){
+      let ts = 19; const label = th.title + "  ·  " + th.place;
+      ctx.font = `italic 500 ${ts}px "Playfair Display", Georgia, serif`;
+      while (ctx.measureText(label).width > ww-60 && ts > 12){ ts--; ctx.font = `italic 500 ${ts}px "Playfair Display", Georgia, serif`; }
+      ctx.fillStyle = T.gold; ctx.textBaseline = "middle";
+      ctx.fillText(label, W/2, wy+168+lift); ctx.textBaseline = "alphabetic";
+      boxTop = wy+190;
+    }
+    // text
+    const box = {x:wx+30, y:boxTop, w:ww-60, h:wh-(boxTop-wy)-50};
+    const f = fitText(ctx, info.task, box.w, box.h);
+    ctx.fillStyle = T.ink; ctx.textBaseline = "middle";
+    const total = f.lines.length*f.lh, startY = box.y + (box.h-total)/2 + f.lh/2 + lift;
+    f.lines.forEach((ln,i) => ctx.fillText(ln, W/2, startY + i*f.lh));
+    ctx.textBaseline = "alphabetic";
+    ctx.font = `italic 500 13px "Playfair Display", Georgia, serif`; ctx.fillStyle = T.gold; ctx.globalAlpha = ta*.85;
+    ctx.fillText(info.day === 24 ? "Merry Christmas, you filthy thing" : "Proof is optional. Share it if you dare", W/2, wy+wh-22);
+    ctx.globalAlpha = 1;
+  }
+  // inner sparkles after reveal
+  if (p > .45){
+    const r = rng(info.day*31 + 7);
+    for (let i=0;i<14;i++){
+      const sx = wx+20+r()*(ww-40), sy = wy+20+r()*(wh-40), ph = r()*6.28, sp = 2+r()*3;
+      const a = (Math.sin(snowT*sp+ph)*.5+.5) * clamp01((p-.45)/.2) * .8;
+      sparkle(ctx, sx, sy, 3+r()*5, a, T.gold2);
+    }
+  }
+  // inner shadow along edges
+  g = ctx.createLinearGradient(wx,0,wx+40,0); g.addColorStop(0,"rgba(0,0,0,.5)"); g.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle = g; ctx.fillRect(wx,wy,40,wh);
+  ctx.restore();
+
+  // the door (drawn outside clip so it swings out over the frame)
+  const angle = openAmt * (Math.PI*0.64);
+  const doorAlpha = 1 - clamp01((p-.5)/.12);
+  // pre-open wobble
+  const wob = p < .14 ? Math.sin(p*90)*.03*(p/.14) : 0;
+  const face = Math.cos(angle+wob) >= 0 ? doorFace(info.day, info.mode) : doorBack(info.mode);
+  drawDoor(ctx, face, angle + Math.max(0,wob), doorAlpha);
+  // edge glint before open
+  if (p < .2){ const a = Math.sin(clamp01(p/.2)*Math.PI); sparkle(ctx, wx+ww-6, wy+wh*.3+p*600, 12, a, "#fff"); }
+
+  // burst of sparkles as door clears
+  if (p > .38 && p < .9){
+    const r = rng(info.day*13+1), k = clamp01((p-.38)/.5);
+    for (let i=0;i<22;i++){
+      const ang = r()*6.283, dist = 30 + r()*190;
+      const sx = W/2 + Math.cos(ang)*dist*k, sy = wy+wh*.45 + Math.sin(ang)*dist*k*.9;
+      sparkle(ctx, sx, sy, 3+r()*6, (1-k)*.95, i%3 ? T.gold2 : T.accent);
+    }
+  }
+
+  ctx.globalAlpha = 1;
+  ctx.restore();
+}
+
+/* ---------- modal + animation ---------- */
+const stage = $("stage"), sctx = stage.getContext("2d");
+let current = null, raf = 0, startT = 0;
+const DURATION = 2.8; // seconds for the opening
+
+function openDoor(day){
+  const task = CONFIG.modes[mode].tasks[day-1] || "(No task written for this day yet.)";
+  current = {day, mode, task};
+  if (!(opened[mode]||[]).includes(day)){ (opened[mode] = opened[mode]||[]).push(day); saveOpened(); }
+  $("srtask").textContent = `Day ${day}: ${task}`;
+  const th = themeOf(day);
+  $("story").hidden = !th;
+  if (th){ $("storyTitle").textContent = th.title; $("storyPlace").textContent = th.place; $("storyBody").textContent = th.story; }
+  $("modal").classList.add("show");
+  $("shareBtn").style.display = (navigator.canShare && window.File) ? "" : "none";
+  play();
+}
+function play(){
+  cancelAnimationFrame(raf); startT = performance.now();
+  const loop = now => {
+    const t = (now - startT)/1000;
+    drawScene(sctx, Math.min(1, t/DURATION), t, current);
+    raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+}
+function closeModal(){ cancelAnimationFrame(raf); $("modal").classList.remove("show"); render(); }
+$("closeBtn").onclick = closeModal;
+$("replayBtn").onclick = play;
+$("modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && $("modal").classList.contains("show")) closeModal(); });
+
+/* ---------- GIF ---------- */
+async function makeGif(info){
+  const { GIFEncoder, quantize, applyPalette } = window.GIFENC;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d", {willReadFrequently:true});
+  const enc = GIFEncoder();
+  const FRAMES = 40, frameMs = 70;
+  for (let i=0;i<=FRAMES;i++){
+    const p = i/FRAMES, t = p*DURATION;
+    drawScene(x, p, t, info);
+    const data = x.getImageData(0,0,W,H).data;
+    const pal = quantize(data, 256, {format:"rgb565"});
+    const idx = applyPalette(data, pal, "rgb565");
+    const last = i === FRAMES;
+    enc.writeFrame(idx, W, H, { palette: pal, delay: last ? 5000 : (i === 0 ? 500 : frameMs), repeat: 0 });
+    if (i % 4 === 0){ $("gifBtn").textContent = `Wrapping… ${Math.round(p*100)}%`; await new Promise(r => setTimeout(r, 0)); }
+  }
+  enc.finish();
+  return new Blob([enc.bytes()], {type:"image/gif"});
+}
+function gifName(info){ return `kinkycountdown-${CONFIG.modes[info.mode].slug||info.mode}-day${String(info.day).padStart(2,"0")}.gif`; }
+async function withGif(fn){
+  const btns = [$("gifBtn"), $("shareBtn")]; btns.forEach(b => b.disabled = true);
+  try { await document.fonts.ready; const blob = await makeGif(current); await fn(blob); }
+  catch(e){ if (e && e.name !== "AbortError"){ console.error(e); toast("Couldn't make the GIF. Try again?"); } }
+  finally { btns.forEach(b => b.disabled = false); $("gifBtn").textContent = "Save GIF"; }
+}
+$("gifBtn").onclick = () => withGif(blob => {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = gifName(current);
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast("GIF saved.");
+});
+$("shareBtn").onclick = () => withGif(async blob => {
+  const file = new File([blob], gifName(current), {type:"image/gif"});
+  if (navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file]});
+  else toast("Sharing isn't supported here, so use Save GIF instead.");
+});
+$("copyBtn").onclick = async () => {
+  const m = CONFIG.modes[current.mode], line = "━━━━━━━━━━━━━━━━━━━━━━";
+  const url = location.origin + location.pathname;
+  const th = themeOf(current.day);
+  const storyTxt = th ? `🌍 **${th.title}** · *${th.place}*\n> ${th.story}\n\n` : "";
+  const txt = `${line}\n🎄 **${CONFIG.title.toUpperCase()}** · ${m.label} · Day ${current.day} 🎁\n${line}\n${storyTxt}Check the spoiler below for today's door, or go to this link and open the calendar yourself: <${url}>\n\n||${current.task}||\n\n*All proof is optional. Only share what you're comfortable with.*\n${line}`;
+  try { await navigator.clipboard.writeText(txt); toast("Copied. Paste it with your GIF."); }
+  catch(e){ prompt("Copy this:", txt); }
+};
+
+/* ---------- go ---------- */
+render();
+// warm the fonts so the first canvas frame uses them
+Promise.race([
+  Promise.all(['800 40px "Cinzel"','400 40px "Pinyon Script"','500 20px "Playfair Display"','italic 500 13px "Playfair Display"'].map(f => document.fonts.load(f))),
+  new Promise(r => setTimeout(r, 2500))
+]).then(() => { for (const k in doorCache) delete doorCache[k]; });
+// refresh at midnight-ish so new doors unlock without reloading
+setInterval(() => { if (!$("modal").classList.contains("show")) render(); }, 60000);
+})();
+</script>
+</body>
+</html>
